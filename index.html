@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Chapel Hill Rentals: locally owned apartments, houses and condos near the University of North Carolina campus.">
+  <title>Chapel Hill Rentals | Apartments and Condos Near UNC</title>
+  <style>
+    :root {
+      --accent: #1f6f8b;
+      --accent-dark: #15556b;
+      --accent-soft: #e0f2f7;
+      --dark: #16323c;
+      --dark-2: #1e414d;
+      --ink: #1a202c;
+      --muted: #4a5568;
+      --surface: #f6f7f9;
+      --border: #e2e8f0;
+      --gold: #f2c879;
+      --head: Georgia, 'Times New Roman', serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.65; }
+    h1, h2, h3 { font-family: var(--head); line-height: 1.2; margin-top: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent-dark); }
+    .preview-banner { background: #111827; color: #d1d5db; font-size: 12px; text-align: center; padding: 6px 12px; letter-spacing: 0.02em; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    header.site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; flex-wrap: wrap; }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .nav-logo { max-height: 54px; width: auto; object-fit: contain; }
+    .logo-pill { background: #fff; padding: 4px 8px; border-radius: 6px; }
+    .nav-wordmark { font-family: var(--head); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+    .nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: transform 0.15s ease, background 0.15s ease; font-size: 0.95rem; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline { border: 1.5px solid rgba(255,255,255,0.65); color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    .hero { position: relative; background: var(--dark); color: #fff; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
+    .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--dark) 20%, rgba(0,0,0,0.35) 100%); }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; padding: 76px 0; }
+    .eyebrow { text-transform: uppercase; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 10px; }
+    .hero .eyebrow { color: var(--gold); }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); margin-bottom: 16px; color: #fff; }
+    .hero-sub { font-size: 1.08rem; color: rgba(255,255,255,0.88); margin-bottom: 26px; max-width: 580px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { font-size: 0.8rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #f3f4f6; padding: 5px 12px; border-radius: 999px; }
+    .hero-media { border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.16); background: #fff; }
+    .hero-media img { width: 100%; height: 390px; object-fit: cover; }
+    .hero-media.contain img { object-fit: contain; height: auto; padding: 18px; }
+    .stats { background: var(--dark-2); color: #fff; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 26px 0; text-align: center; }
+    .stat strong { display: block; font-family: var(--head); font-size: 1.6rem; color: var(--gold); }
+    .stat span { font-size: 0.88rem; color: rgba(255,255,255,0.82); }
+    .section { padding: 76px 0; }
+    .section-alt { background: var(--surface); }
+    .section h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 14px; }
+    .lead { color: var(--muted); max-width: 720px; font-size: 1.05rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 32px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(15,23,42,0.04); display: flex; flex-direction: column; }
+    .card-img-wrap { height: 190px; overflow: hidden; background: #edf2f7; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 22px; flex: 1; }
+    .card-icon { width: 46px; height: 46px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-dark); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 14px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.93rem; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: start; }
+    .about-photo { border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgba(15,23,42,0.12); margin-top: 22px; }
+    .about-photo img { width: 100%; height: 320px; object-fit: cover; }
+    .contact-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 30px; box-shadow: 0 10px 30px rgba(15,23,42,0.06); }
+    .contact-list { list-style: none; padding: 0; margin: 16px 0 0; }
+    .contact-list li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    .contact-list li:last-child { border-bottom: none; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 30px; }
+    .gal-item { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .gal-item img { width: 100%; height: 200px; object-fit: cover; }
+    .gal-item figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--muted); }
+    .cred-row { display: flex; align-items: center; gap: 22px; margin-top: 24px; flex-wrap: wrap; }
+    .cred-badge { height: 56px; width: auto; object-fit: contain; background: #fff; border-radius: 6px; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding: 0; list-style: none; }
+    .pill-list li { background: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: 0.92rem; }
+    .cta-band { background: var(--dark); color: #fff; padding: 64px 0; text-align: center; }
+    .cta-band h2 { color: #fff; margin-bottom: 10px; }
+    .cta-band p { color: rgba(255,255,255,0.84); max-width: 600px; margin: 0 auto 24px; }
+    footer { background: #0b0f17; color: #94a3b8; padding: 30px 0; font-size: 0.88rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    footer a { color: #e2e8f0; text-decoration: none; }
+    .footer-note { width: 100%; font-size: 0.78rem; color: #64748b; margin-top: 6px; }
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-grid { padding: 52px 0; }
+      .hero-media img { height: 280px; }
+      .nav-links { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 26px 0; }
+    .stat { text-align: center; }
+    .stat strong { display: block; font-family: var(--head); font-size: 1.6rem; color: var(--gold); }
+    .stat span { font-size: 0.9rem; color: rgba(255,255,255,0.82); }
+    .section { padding: 72px 0; }
+    .section.alt { background: var(--surface); }
+    .section h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 12px; }
+    .lead { color: var(--muted); max-width: 760px; font-size: 1.05rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; margin-top: 32px; }
+    .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 30px; }
+    .quote { background: #fff; border-left: 4px solid var(--accent); border-radius: 10px; padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.05); }
+    .quote p { margin: 0 0 10px; font-style: italic; color: var(--ink); }
+    .quote cite { font-style: normal; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+    .two-col-list { columns: 2; column-gap: 40px; margin-top: 18px; padding-left: 20px; color: var(--muted); }
+    .two-col-list li { margin-bottom: 6px; break-inside: avoid; }
+    .logo-dark { background: #000; border-radius: 8px; padding: 4px 8px; }
+    @media (max-width: 860px) { .two-col-list { columns: 1; } }
+  </style>
+</head>
+<body>
+  <div class="preview-banner">Concept preview, not affiliated with Chapel Hill Rentals.</div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand"><span class="nav-wordmark" style="font-size:1.25rem;">Chapel Hill Rentals</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#rentals">Rentals</a>
+        <a href="#photos">Photos</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="mailto:ericplow1@aol.com" class="btn btn-primary">Email Eric</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg"><img src="./assets/exterior.jpg" alt=""></div>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Chapel Hill, North Carolina &middot; Locally owned and operated</p>
+          <h1>Apartments and Condominiums Near UNC</h1>
+          <p class="hero-sub">Chapel Hill Rentals provides short term and long term housing close to the University of North Carolina campus. Most of our properties are within walking distance of campus, which helps when parking on campus is expensive or impossible to obtain.</p>
+          <div class="hero-actions">
+            <a href="mailto:ericplow1@aol.com" class="btn btn-primary">Email to Ask About a Unit</a>
+            <a href="tel:9199678211" class="btn btn-outline">Call (919) 967-8211</a>
+          </div>
+          <div class="chips"><span class="chip">Walking Distance to UNC</span><span class="chip">Pet Friendly Units</span><span class="chip">Short &amp; Long Term</span><span class="chip">Appointments Only</span></div>
+        </div>
+        <div class="hero-media">
+          <img src="./assets/living.jpg" alt="Furnished rental interior near UNC">
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><strong>UNC</strong><span>Most units within walking distance</span></div>
+        <div class="stat"><strong>24 hrs</strong><span>Usually available for maintenance</span></div>
+        <div class="stat"><strong>Pets</strong><span>Pet friendly units available</span></div>
+        <div class="stat"><strong>Local</strong><span>Locally owned and operated</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="rentals">
+      <div class="container">
+        <p class="eyebrow">Rentals</p>
+        <h2>Apartments, Houses and Condos</h2>
+        <p class="lead">Furnished or unfurnished. Short term or extended stay furnished apartments can be rented daily, weekly, or monthly. Long term rentals are available for students, staff and neighbors who want to live near campus.</p>
+        <div class="cards-grid">
+          <article class="card"><div class="card-img-wrap"><img src="./assets/bedroom.jpg" alt="Bedroom in a Chapel Hill rental" loading="lazy"></div><div class="card-body"><h3>Long Term Rentals</h3><p>Apartments, houses and condos, furnished or unfurnished, close to the UNC campus.</p></div></article>
+          <article class="card"><div class="card-img-wrap"><img src="./assets/kitchen.jpg" alt="Kitchen in a furnished condo" loading="lazy"></div><div class="card-body"><h3>Short Term &amp; Extended Stay</h3><p>Fully furnished apartments through Chapel Hill InnTown, available daily, weekly or monthly.</p></div></article>
+          <article class="card"><div class="card-img-wrap"><img src="./assets/deck.jpg" alt="Deck outside a rental unit" loading="lazy"></div><div class="card-body"><h3>Near Campus</h3><p>Most units are within walking distance of the University of North Carolina campus.</p></div></article>
+          <article class="card"><div class="card-img-wrap"><img src="./assets/pets.jpg" alt="Pets welcome" loading="lazy"></div><div class="card-body"><h3>Pet Friendly Units</h3><p>We have pet friendly units available. Ask which properties allow pets when you email.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="photos">
+      <div class="container">
+        <p class="eyebrow">Photos</p>
+        <h2>Inside and Around the Property</h2>
+        <div class="gallery-grid">
+          <figure class="gal-item"><img src="./assets/exterior.jpg" alt="Brick apartment building" loading="lazy"><figcaption>University Gardens exterior</figcaption></figure>
+          <figure class="gal-item"><img src="./assets/living.jpg" alt="Living area" loading="lazy"><figcaption>Living area</figcaption></figure>
+          <figure class="gal-item"><img src="./assets/kitchen-2.jpg" alt="Kitchen" loading="lazy"><figcaption>Kitchen</figcaption></figure>
+          <figure class="gal-item"><img src="./assets/bedroom-2.jpg" alt="Bedroom" loading="lazy"><figcaption>Bedroom</figcaption></figure>
+          <figure class="gal-item"><img src="./assets/deck.jpg" alt="Private deck" loading="lazy"><figcaption>Deck</figcaption></figure>
+          <figure class="gal-item"><img src="./assets/bath.jpg" alt="Bathroom" loading="lazy"><figcaption>Bathroom</figcaption></figure>
+          <figure class="gal-item"><img src="./assets/laundry.jpg" alt="Washer and dryer" loading="lazy"><figcaption>Washer and dryer</figcaption></figure>
+          <figure class="gal-item"><img src="./assets/building.jpg" alt="Building exterior" loading="lazy"><figcaption>Building exterior</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>A Local Owner, Not an Impersonal Company</h2>
+          <p>We are a rental agency providing short term and long term housing close to the University of North Carolina campus. Most people who live in Chapel Hill are associated with UNC, and most of our properties are within walking distance of the campus.</p>
+          <p>If you rent from us, you will usually find us available 24 hours a day, and responsive to maintenance needs and requests. You call the owner directly. You do not have to work through an impersonal real estate company. Eric Plow knows each tenant personally, and the goal is well-maintained housing at an affordable price.</p>
+          <p>Please, no walk-ins. Appointments only. The office is at 609 Hillsborough Street, Chapel Hill, NC 27514.</p>
+        </div>
+        <aside class="contact-box" id="contact">
+          <p class="eyebrow">Contact</p>
+          <h3>Email Is the Fastest Way to Reach Us</h3>
+          <ul class="contact-list">
+            <li><strong>Chapel Hill Rentals</strong><br>609 Hillsborough Street<br>Chapel Hill, NC 27514</li>
+            <li><strong>Owner:</strong> Eric Plow</li>
+            <li><strong>Email:</strong> <a href="mailto:ericplow1@aol.com">ericplow1@aol.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:9199678211">(919) 967-8211</a></li>
+            <li><strong>InnTown:</strong> <a href="tel:9199335296">(919) 933-5296</a></li>
+          </ul>
+          <div style="margin-top:20px;"><a href="mailto:ericplow1@aol.com" class="btn btn-primary" style="width:100%;">Email Eric Plow</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>Looking for Housing Near UNC?</h2>
+        <p>Email Eric Plow at Chapel Hill Rentals and say which property you are interested in.</p>
+        <div class="hero-actions" style="justify-content:center; margin-bottom:0;">
+          <a href="mailto:ericplow1@aol.com" class="btn btn-primary">Email ericplow1@aol.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Chapel Hill Rentals</strong> &middot; 609 Hillsborough Street, Chapel Hill, NC 27514</div>
+      <div><a href="mailto:ericplow1@aol.com">ericplow1@aol.com</a> &middot; <a href="tel:9199678211">(919) 967-8211</a></div>
+      <div class="footer-note">Concept preview, not affiliated. Prepared as a design proposal only.</div>
+    </div>
+  </footer>
+</body>
+</html>
